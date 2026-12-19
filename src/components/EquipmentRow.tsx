@@ -5,11 +5,59 @@
 //   - แสดง "กล้อง · ว่าง" หรือ "โปรเจกเตอร์ · อาจารย์ยืม"
 //   - ปุ่ม "ยืม" เมื่อว่าง หรือ "คืน" เมื่อถูกยืม และปุ่ม "ลบ" ทุกแถว
 //   - import "./EquipmentRow.css" แล้วเลือก className เป็น "row free" หรือ "row busy"
-//
+
+import type { Equipment } from "../types";
+import "./EquipmentRow.css";
+
+interface RowProps {
+  item: Equipment;
+  onBorrow: (id: number) => void;
+  onReturn: (id: number) => void;
+  onRemove: (id: number) => void;
+}
+
+export function EquipmentRow({
+  item,
+  onBorrow,
+  onReturn,
+  onRemove,
+}: RowProps) {
+  const isBorrowed = item.status === "borrowed";
+
+  return (
+    <li className={isBorrowed ? "row busy" : "row free"}>
+      <div>
+        <strong>{item.name}</strong>
+
+        <p>
+          สถานะ: {isBorrowed ? "ถูกยืม" : "ว่าง"}
+        </p>
+
+        {isBorrowed && (
+          <p>ผู้ยืม: {item.borrowedBy || "ไม่ระบุ"}</p>
+        )}
+      </div>
+
+      <div>
+        {isBorrowed ? (
+          <button onClick={() => onReturn(item.id)}>
+            คืน
+          </button>
+        ) : (
+          <button onClick={() => onBorrow(item.id)}>
+            ยืม
+          </button>
+        )}
+
+        <button onClick={() => onRemove(item.id)}>
+          ลบ
+        </button>
+      </div>
+    </li>
+  );
+}
+
 // CP2
 //   - รับ onBorrow, onReturn, onRemove ชนิด (id: number) => void
 //   - ปุ่มเรียกฟังก์ชันที่รับมา เช่น onClick={() => onBorrow(item.id)}
 
-export function EquipmentRow() {
-  return <li>ยังไม่ได้เขียน (CP1)</li>;
-}

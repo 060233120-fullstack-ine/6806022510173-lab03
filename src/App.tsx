@@ -1,5 +1,8 @@
 // App: component แม่ เก็บข้อมูลและส่งลงไปให้ลูก
 //
+import { EquipmentList } from "./components/EquipmentList";
+import { loadItems } from "./data/store";
+import { listAvailable } from "./domain/borrowRules";
 // CP1 หน้าจอนิ่ง (ยังไม่มี state)
 //   - const items = loadItems();
 //   - ใส่ <EquipmentList items={items} />
@@ -24,11 +27,23 @@
 
 // ผู้ยืมของแอปนี้ ลบ // ข้างหน้าเมื่อเริ่ม CP2
 // const USER_ID = "ก้อง";
+const items = loadItems();
 
 export default function App() {
+  // นับจำนวนอุปกรณ์ที่ว่าง
+  const available = listAvailable(items);
+
   return (
     <main>
       <h1>ระบบยืม-คืนอุปกรณ์</h1>
+
+      {/* แสดงรายการอุปกรณ์ */}
+      <EquipmentList items={items} />
+
+      {/* แสดงสรุปจำนวนอุปกรณ์ */}
+      <p>
+        มีอุปกรณ์ {items.length} รายการ · ว่าง {available.length}
+      </p>
     </main>
   );
 }
