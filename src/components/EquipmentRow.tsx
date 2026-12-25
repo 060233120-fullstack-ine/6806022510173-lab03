@@ -6,9 +6,14 @@
 //   - ปุ่ม "ยืม" เมื่อว่าง หรือ "คืน" เมื่อถูกยืม และปุ่ม "ลบ" ทุกแถว
 //   - import "./EquipmentRow.css" แล้วเลือก className เป็น "row free" หรือ "row busy"
 
+
+// รายการอุปกรณ์ทั้งหมด
+
+
 import type { Equipment } from "../types";
 import "./EquipmentRow.css";
 
+// CP1 และเตรียม Props สำหรับ CP2
 interface RowProps {
   item: Equipment;
   onBorrow: (id: number) => void;
@@ -18,9 +23,9 @@ interface RowProps {
 
 export function EquipmentRow({
   item,
-  onBorrow,
-  onReturn,
-  onRemove,
+  onBorrow = () => { },
+  onReturn = () => { },
+  onRemove = () => { },
 }: RowProps) {
   const isBorrowed = item.status === "borrowed";
 
@@ -30,12 +35,10 @@ export function EquipmentRow({
         <strong>{item.name}</strong>
 
         <p>
-          สถานะ: {isBorrowed ? "ถูกยืม" : "ว่าง"}
+          {isBorrowed
+            ? `${item.borrowedBy} ยืม`
+            : "ว่าง"}
         </p>
-
-        {isBorrowed && (
-          <p>ผู้ยืม: {item.borrowedBy || "ไม่ระบุ"}</p>
-        )}
       </div>
 
       <div>
@@ -56,6 +59,7 @@ export function EquipmentRow({
     </li>
   );
 }
+
 
 // CP2
 //   - รับ onBorrow, onReturn, onRemove ชนิด (id: number) => void

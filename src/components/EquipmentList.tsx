@@ -5,25 +5,27 @@ import type { Equipment } from "../types";
 //   - เขียน interface ListProps ที่มี items: Equipment[]
 //   - คืน <ul> ที่ใช้ items.map สร้าง <EquipmentRow> ทีละชิ้น ใส่ key={item.id}
 //function BorrowButton() {
+import { EquipmentRow } from "./EquipmentRow";
+
 interface ListProps {
   items: Equipment[];
+  // CP2 เพิ่มตรงนี้
+  onBorrow: (id: number) => void;
+  onReturn: (id: number) => void;
+  onRemove: (id: number) => void;
 }
-export function EquipmentList({ items }: ListProps) {
+
+export function EquipmentList({ items, onBorrow, onReturn, onRemove }: ListProps) {
   return (
     <ul>
       {items.map((item) => (
-        <li
+        <EquipmentRow
           key={item.id}
-          className={
-            item.status === "available"
-              ? "row free"
-              : "row busy"
-          }
-        >
-          {item.name}
-          {" - "}
-          {item.status === "available" ? "ว่าง" : "ถูกยืม"}
-        </li>
+          item={item}
+          onBorrow={onBorrow}
+          onReturn={onReturn}
+          onRemove={onRemove}
+        />
       ))}
     </ul>
   );
